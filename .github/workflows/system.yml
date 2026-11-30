@@ -28,7 +28,7 @@ jobs:
     steps:
     - name: Check cache
       id: cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: opt
         key: cache-key-${{ env.IMAGE }}-${{ env.SHADOW_REF }}-${{ env.TGEN_REF }}-${{ env.TOR_REF }}
@@ -36,7 +36,7 @@ jobs:
 
     - name: Clone Shadow
       if: steps.cache.outputs.cache-hit != 'true'
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         repository: shadow/shadow
         ref: ${{ env.SHADOW_REF }}
@@ -74,7 +74,7 @@ jobs:
 
     - name: Clone TGen
       if: steps.cache.outputs.cache-hit != 'true'
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         repository: shadow/tgen
         ref: ${{ env.TGEN_REF }}
@@ -134,7 +134,7 @@ jobs:
     steps:
     - name: Restore cache
       id: cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: opt
         key: cache-key-${{ env.IMAGE }}-${{ env.SHADOW_REF }}-${{ env.TGEN_REF }}-${{ env.TOR_REF }}
@@ -158,7 +158,7 @@ jobs:
       run: tor --version
 
     - name: Clone Proteus
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         path: proteus
 
