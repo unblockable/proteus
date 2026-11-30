@@ -1,7 +1,7 @@
-# Termux
+# Tor Phone Client Setup via Termux
 
-This document helps users in running Proteus in their mobila phones via termux.
-We assume the user is at home (~)
+This document helps users run Proteus on their mobile phones via termux. We
+assume the user starts the below procedure from the home directory (~).
 
 ---
 
@@ -20,7 +20,7 @@ We assume the user is at home (~)
 [~/] $ cd bridge
 ```
 
-3. Install Proteus. Please follow the following steps instead of installation guide.
+3. Install Proteus. Please use the following steps instead of installation guide.
 
 ```
 [~/bridge] $ pkg install git clang lld rust make pkg-config openssl
@@ -29,14 +29,14 @@ We assume the user is at home (~)
 [~/bridge/proteus] $ cargo build --release
 ```
 
-4. Go back to bridge directory and create torrc file
+4. Go back to the bridge directory and create a `torrc` file
 
 ```
 [~/bridge/proteus] $ cd ..
 [~/bridge] $ nano torrc
 ```
 
-5. Edit torrc and add the info:
+5. Edit the `torrc` file to add the info:
 
 ```
 ClientTransportPlugin proteus exec /data/data/com.termux/files/home/bridge/proteus/target/release/proteus pt
@@ -45,8 +45,9 @@ SocksPort 127.0.0.1:9150
 DataDirectory /data/data/com.termux/files/home/bridge/data
 ```
 
-Note that using "~" instead of `/data/data/com.termux/files/home/` will return errors while running torrc. 
-So, write full address instead of using ~ only.
+Note that using "~" instead of `/data/data/com.termux/files/home/` will return
+errors while running with the `torrc`. So, write the full address instead of
+using ~ only.
 
 6. Create the data directory and edit permissions
 
@@ -55,7 +56,7 @@ So, write full address instead of using ~ only.
 [~/bridge] $ chmod 700 data
 ```
 
-7. Run torrc
+7. Run tor using the prepared `torrc` file
 
 ```
 tor -f torrc
