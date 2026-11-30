@@ -1,7 +1,6 @@
 # Tor Bridge Setup
 
-This document guides user for deploying Proteus as a Tor bridge.
-We also provide the current directory info along with command to help better.
+This document guides user in deploying Proteus as a Tor bridge.
 
 ---
 
@@ -17,17 +16,19 @@ First, we assume that user is at `/home/user/` directory.
 ```
 
 2. Install the Proteus inside the bridge directory.  
-Use [`Installation Guide`](install.md) for help.
+Use the [`Installation Guide`](install.md) for help.
 
 3. Add binding permissions to Proteus and Tor.  
-(required for ports <1024)
+(required if you're going to listen on ports <1024)
 
 ```
 [~/bridge/proteus] $ sudo setcap cap_net_bind_service=+eip target/release/proteus
 [~/bridge/proteus] $ sudo setcap cap_net_bind_service=+eip /usr/bin/tor
 ```
 
-4. Go to bridge directory and create a new directory for data, then change the directory permissions. We name it data for convinience, users can pick any name.
+4. Go to the bridge directory and create a new directory for data, then change
+   the directory permissions. We name it data for convenience, but users can
+   pick any name.
 
 ```
 [~/bridge/proteus] $ cd ..
@@ -35,20 +36,50 @@ Use [`Installation Guide`](install.md) for help.
 [~/bridge] $ chmod 700 ~/bridge/data
 ```
 
-5. Create a torrc file and fill the details
+5. Create a `torrc` file and fill the details
 
 ```
 [~/bridge] $ nano torrc
 ```
 
-The details of torrc are given in [torrc.md](torrc.md) file.
+The details for the `torrc` are given in the [tor_bridge_torrc.md](tor_bridge_torrc.md) file.
 
-6. After writing the torrc, run it using 
+6. After writing the `torrc`, run it using 
 
 ```
 /usr/bin/tor -f ~/bridge/torrc
 ```
 
 This completes the setup of Proteus as tor bridge.
+
+---
+
+## To Get the Bridge Fingerprint
+
+To view the fingerprint 
+
+```
+cat ~/bridge/data/fingerprint
+```
+
+---
+
+## To Run the Bridge
+
+After setup, operators can just run their bridge using one command only.
+
+```
+/usr/bin/tor -f ~/bridge/torrc
+```
+
+---
+
+## To Stop the Bridge
+
+To stop the bridge, either press Ctrl+C or kill the process
+
+```
+pkill -f "tor -f ~/bridge/torrc"
+```
 
 ---

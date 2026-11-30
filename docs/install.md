@@ -1,7 +1,7 @@
 # Installation
 
 This file documents the installation process of Proteus.  
-Follow the following steps to build proteus from source:
+Use the following steps to build proteus from source.
 
 ## Prerequisites
 
@@ -16,12 +16,20 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
 ```
 sudo pacman -S base-devel pkgconf openssl rustup
-rustup toolchain install 1.87
 ```
 
 ---
 
-## Procedure
+## Quick Install
+
+Installs to `/home/user/.cargo/bin/proteus`
+
+```
+cargo install --git https://github.com/unblockable/proteus.git
+/home/user/.cargo/bin/proteus --help
+```
+
+## Full Procedure
 
 1. Clone the repo and enter the repo directory
 
@@ -30,22 +38,24 @@ git clone https://github.com/unblockable/proteus.git
 cd proteus
 ```
 
-2. Build latest release of proteus 
+2. Install the rust toolchain used by proteus
+
+```
+rustup toolchain install
+```
+
+3. Build and verify proteus in release mode
 
 ```
 cargo build --release
+./target/release/proteus --help
 ```
 
-or without release build
+or build and verify in debug mode
 
 ```
 cargo build
-```
-
-3. Verify the installation
-
-```
-./target/release/proteus --help
+./target/debug/proteus --help
 ```
 
 This completes the installation process of Proteus.
